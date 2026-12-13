@@ -1,0 +1,386 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f4f7fc;
+    color: #0f172a;
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  html.dark body {
+    background-color: #050814;
+    color: #f8fafc;
+  }
+}
+
+/* ==========================================================================
+   BUTTONVERSE Ambient Animated Canvas (Dark Navy/Black & Crisp Light Mode)
+   ========================================================================== */
+.bv-ambient-bg {
+  position: relative;
+  background-color: #f4f7fc;
+  transition: background-color 280ms ease;
+}
+
+html.dark .bv-ambient-bg {
+  background-color: #050814;
+}
+
+.bv-aurora-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bv-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.42;
+  will-change: transform;
+  animation: bv-float 18s ease-in-out infinite alternate;
+}
+
+html.dark .bv-orb {
+  opacity: 0.34;
+}
+
+.bv-orb--purple {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.72), rgba(79, 70, 229, 0.12) 70%);
+}
+
+.bv-orb--blue {
+  width: 560px;
+  height: 560px;
+  top: 12%;
+  right: -160px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.65), rgba(37, 99, 235, 0.08) 70%);
+  animation-delay: -6s;
+}
+
+.bv-orb--cyan {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.52), rgba(34, 211, 238, 0.08) 70%);
+  animation-delay: -11s;
+}
+
+@keyframes bv-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-24px, 28px, 0) scale(0.96);
+  }
+}
+
+/* Hero Animated Illustration Orbit */
+@keyframes bv-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.bv-orbit-ring {
+  animation: bv-orbit-spin 22s linear infinite;
+}
+
+@keyframes bv-pulse-ring {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.bv-hero-pulse {
+  animation: bv-pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* ==========================================================================
+   BUTTONVERSE Showcase Buttons (Equal Size: 188px x 48px | Radius: 12px)
+   ========================================================================== */
+.bv-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 188px;
+  max-width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bv-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* Ripple Effect */
+.bv-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: scale(0);
+  animation: bv-ripple-wave 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bv-ripple-wave {
+  0% {
+    transform: scale(0);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+
+/* 1. Primary Button (Electric Blue -> Violet/Cyan Glow) */
+.bv-btn--primary.is-normal {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #8b5cf6 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(147, 197, 253, 0.35);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.32);
+}
+.bv-btn--primary.is-normal:hover,
+.bv-btn--primary.is-hover {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #7c3aed 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(34, 211, 238, 0.65);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px -4px rgba(59, 130, 246, 0.52),
+    0 0 18px rgba(34, 211, 238, 0.28);
+}
+.bv-btn--primary.is-normal:active,
+.bv-btn--primary.is-hover:active,
+.bv-btn--primary.is-pressed {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #6d28d9 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(129, 140, 248, 0.55);
+  transform: translateY(0) scale(0.96);
+  box-shadow:
+    inset 0 3px 7px rgba(10, 12, 34, 0.55),
+    0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+/* 2. Secondary Button (Frosted Tonal Indigo-Slate) */
+.bv-btn--secondary.is-normal {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+html.dark .bv-btn--secondary.is-normal {
+  background-color: rgba(51, 65, 85, 0.65);
+  color: #f1f5f9;
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.35);
+}
+
+.bv-btn--secondary.is-normal:hover,
+.bv-btn--secondary.is-hover {
+  background-color: #cbd5e1;
+  color: #0f172a;
+  border: 1.5px solid #94a3b8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(100, 116, 139, 0.28);
+}
+html.dark .bv-btn--secondary.is-normal:hover,
+html.dark .bv-btn--secondary.is-hover {
+  background-color: rgba(71, 85, 105, 0.85);
+  color: #ffffff;
+  border: 1.5px solid rgba(199, 210, 254, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(99, 102, 241, 0.28);
+}
+
+.bv-btn--secondary.is-normal:active,
+.bv-btn--secondary.is-hover:active,
+.bv-btn--secondary.is-pressed {
+  background-color: #94a3b8;
+  color: #0f172a;
+  border: 1.5px solid #64748b;
+  transform: translateY(0) scale(0.96);
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.24);
+}
+html.dark .bv-btn--secondary.is-normal:active,
+html.dark .bv-btn--secondary.is-hover:active,
+html.dark .bv-btn--secondary.is-pressed {
+  background-color: rgba(30, 41, 59, 0.95);
+  color: #e2e8f0;
+  border: 1.5px solid rgba(129, 140, 248, 0.35);
+  transform: translateY(0) scale(0.96);
+  box-shadow: inset 0 3px 7px rgba(2, 6, 23, 0.65);
+}
+
+/* 3. Outline Button (Electric Cyan Luminous Stroke) */
+.bv-btn--outline.is-normal {
+  background-color: transparent;
+  color: #0284c7;
+  border: 1.5px solid #0284c7;
+  box-shadow: 0 0 0 rgba(6, 182, 212, 0);
+}
+html.dark .bv-btn--outline.is-normal {
+  background-color: rgba(6, 182, 212, 0.04);
+  color: #22d3ee;
+  border: 1.5px solid rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.1);
+}
+
+.bv-btn--outline.is-normal:hover,
+.bv-btn--outline.is-hover {
+  background-color: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border: 1.5px solid #0369a1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(6, 182, 212, 0.24);
+}
+html.dark .bv-btn--outline.is-normal:hover,
+html.dark .bv-btn--outline.is-hover {
+  background-color: rgba(34, 211, 238, 0.14);
+  color: #cffafe;
+  border: 1.5px solid #22d3ee;
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px -4px rgba(6, 182, 212, 0.35),
+    0 0 16px rgba(34, 211, 238, 0.25);
+}
+
+.bv-btn--outline.is-normal:active,
+.bv-btn--outline.is-hover:active,
+.bv-btn--outline.is-pressed {
+  background-color: rgba(2, 132, 199, 0.18);
+  color: #0c4a6e;
+  border: 1.5px solid #0c4a6e;
+  transform: translateY(0) scale(0.96);
+  box-shadow: inset 0 2px 5px rgba(12, 74, 110, 0.22);
+}
+html.dark .bv-btn--outline.is-normal:active,
+html.dark .bv-btn--outline.is-hover:active,
+html.dark .bv-btn--outline.is-pressed {
+  background-color: rgba(8, 145, 178, 0.26);
+  color: #ecfeff;
+  border: 1.5px solid #06b6d4;
+  transform: translateY(0) scale(0.96);
+  box-shadow: inset 0 3px 6px rgba(2, 6, 23, 0.55);
+}
+
+/* 4. Success Button (Emerald-Teal) */
+.bv-btn--success.is-normal {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(110, 231, 183, 0.35);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.26);
+}
+.bv-btn--success.is-normal:hover,
+.bv-btn--success.is-hover {
+  background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(52, 211, 153, 0.65);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px -4px rgba(16, 185, 129, 0.45),
+    0 0 16px rgba(16, 185, 129, 0.22);
+}
+.bv-btn--success.is-normal:active,
+.bv-btn--success.is-hover:active,
+.bv-btn--success.is-pressed {
+  background: linear-gradient(135deg, #065f46 0%, #115e59 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  transform: translateY(0) scale(0.96);
+  box-shadow: inset 0 3px 7px rgba(2, 44, 34, 0.55);
+}
+
+/* 5. Danger Button (Crimson-Rose) */
+.bv-btn--danger.is-normal {
+  background: linear-gradient(135deg, #e11d48 0%, #dc2626 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(253, 164, 175, 0.32);
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+}
+.bv-btn--danger.is-normal:hover,
+.bv-btn--danger.is-hover {
+  background: linear-gradient(135deg, #be123c 0%, #b91c1c 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(251, 113, 133, 0.68);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px -4px rgba(225, 29, 72, 0.48),
+    0 0 16px rgba(244, 63, 94, 0.24);
+}
+.bv-btn--danger.is-normal:active,
+.bv-btn--danger.is-hover:active,
+.bv-btn--danger.is-pressed {
+  background: linear-gradient(135deg, #9f1239 0%, #991b1b 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(244, 63, 94, 0.45);
+  transform: translateY(0) scale(0.96);
+  box-shadow: inset 0 3px 7px rgba(69, 10, 10, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-orb,
+  .bv-orbit-ring,
+  .bv-hero-pulse,
+  .bv-ripple {
+    animation: none;
+  }
+  .bv-btn {
+    transition: none;
+  }
+}

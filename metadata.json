@@ -1,0 +1,6 @@
+{
+  "name": "Android Button UI Showcase",
+  "description": "Interactive 5-variant, 15-state Button Set UI Design Showcase for an Android UI/UX Design internship task.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
